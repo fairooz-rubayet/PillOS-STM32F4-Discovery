@@ -11,7 +11,7 @@ terminal, and the board boots into a mini computer: preemptive kernel,
 interactive shell, heartbeat LED, optional OLED dashboard.
 
 This is one port in the PillOS family — the kernel/shell core is shared
-with the [Blue Pill (F103)](https://github.com/jayemabu-spec/PillOS) port;
+with the [Blue Pill (F103)](https://github.com/fairooz-rubayet/PillOS) port;
 only the board layer (clocks, GPIO, USART, startup/linker) differs.
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for how it works.
 
