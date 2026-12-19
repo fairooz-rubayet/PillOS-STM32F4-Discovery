@@ -10,7 +10,7 @@ Flash it with the onboard ST-LINK (or any SWD probe), open a serial
 terminal, and the board boots into a mini computer: preemptive kernel,
 interactive shell, heartbeat LED, optional OLED dashboard.
 
-This is one port in the PillOS family — the kernel/shell core is shared
+This is one port in the PillOS family, the kernel/shell core is shared
 with the [Blue Pill (F103)](https://github.com/fairooz-rubayet/PillOS) port;
 only the board layer (clocks, GPIO, USART, startup/linker) differs.
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for how it works.
@@ -65,16 +65,16 @@ pill>
 | Part | Notes |
 |---|---|
 | STM32F4-Discovery (STM32F407VG) | or any F407VG board; 512K F407VE works with a linker tweak (see below) |
-| USB-TTL adapter (3.3 V) | console on PA9/PA10 — see note |
+| USB-TTL adapter (3.3 V) | console on PA9/PA10, see note |
 | SSD1306 OLED 128×64 (optional) | I2C, addr `0x3C` |
 
 **Console:** PillOS uses USART1 on **PA9 (TX) / PA10 (RX)** with any
 USB-TTL adapter (3.3 V logic, GND common). The Discovery's onboard
 ST-LINK virtual COM port is wired to a different USART on most revisions,
-so PA9/PA10 + a cheap USB-TTL dongle is the reliable path — same pins for
+so PA9/PA10 + a cheap USB-TTL dongle is the reliable path, same pins for
 every F407 variant.
 
-**Flashing:** onboard ST-LINK (SWD) — the board's USB connector just
+**Flashing:** onboard ST-LINK (SWD), the board's USB connector just
 works: `tools\flash.ps1` (Windows) or `make flash` (OpenOCD
 `stm32f4x.cfg`). DFU works too (BOOT0=1) with STM32CubeProgrammer.
 
@@ -84,8 +84,7 @@ works: `tools\flash.ps1` (Windows) or `make flash` (OpenOCD
 
 1. Toolchain: `winget install Arm.GnuArmEmbeddedToolchain` (Windows),
    `sudo apt install gcc-arm-none-eabi make` (Linux),
-   `brew install --cask gcc-arm-embedded` (macOS). Or skip building —
-   grab `PillOS.bin`/`.hex` from the
+   `brew install --cask gcc-arm-embedded` (macOS). Or skip building, grab `PillOS.bin`/`.hex` from the
    [latest GitHub Release](../../releases).
 2. Build: `python tools/build.py`, `make`, or
    `cmake -S . -B build && cmake --build build` → `build/PillOS.{elf,bin,hex}`.
@@ -128,7 +127,7 @@ docs/ARCHITECTURE.md    kernel internals + how to extend
 
 ## Limitations (honest list)
 
-- No heap/filesystem/networking in the kernel — static by design.
+- No heap/filesystem/networking in the kernel, static by design.
   printf (newlib-nano) may `_sbrk` a little; capped in `board.c`.
 - Shell owns the console; other tasks printing can interleave lines.
 - Tasks that return are parked forever (static kernel simplification).
@@ -143,4 +142,4 @@ gcc -std=c11 -Wall -Wextra -I firmware tests/host_test.c firmware/calc.c -o host
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
